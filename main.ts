@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rankProtocols, type Snapshot } from './lib/model.ts';
@@ -34,6 +34,8 @@ function copyTree(source: string, destination: string): void {
     else if (statSync(from).isFile()) copyFileSync(from, to);
   }
 }
+rmSync(join(outputDir, 'dashboard'), { recursive: true, force: true });
+rmSync(join(outputDir, 'screenshots'), { recursive: true, force: true });
 copyTree(join(here, 'dashboard'), join(outputDir, 'dashboard'));
 writeFileSync(join(outputDir, 'dashboard', 'data.js'), dataScript);
 copyTree(join(here, 'screenshots'), join(outputDir, 'screenshots'));
