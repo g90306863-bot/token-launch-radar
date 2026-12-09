@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d12">
+  <title>Token Radar — pre-token launch intelligence</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="#top"><span class="brand-mark">◉</span><span>TOKEN<span class="brand-light">RADAR</span></span></a><span class="asof" id="asof">SEALED SNAPSHOT</span><a class="github" href="https://github.com/g90306863-bot/token-launch-radar">SOURCE ↗</a></header>
+    <main id="top">
+      <section class="hero"><div class="eyebrow"><span class="pulse"></span> EARLY TOKEN INTELLIGENCE <span class="slash">/</span> DEFI RADAR</div><h1>Find the signal<br><em>before the ticker.</em></h1><p class="lede">A ranked field guide to protocols with real usage and no reported token market cap. Explore the evidence, understand the estimate, and build a measured on-chain routine.</p>
+        <div class="stats"><div><b id="count">—</b><span>PRE-TOKEN PROTOCOLS</span></div><div><b id="watch-count">—</b><span>ON YOUR RADAR</span></div><div><b id="floor">—</b><span>SNAPSHOT TVL FLOOR</span></div></div>
+      </section>
+      <section class="controls"><div><label for="search">PROTOCOL</label><input id="search" type="search" placeholder="Search name or slug…"></div><div><label for="category">CATEGORY</label><select id="category"><option value="">All categories</option></select></div><div><label for="sort">ORDER</label><select id="sort"><option value="rank">Radar rank</option><option value="tvl">TVL</option><option value="change">7d change</option><option value="name">Name A–Z</option></select></div><button id="watch-toggle" class="toggle">◉ WATCHLIST ONLY <span id="watch-state">OFF</span></button><div class="result-count" id="result-count">Loading</div></section>
+      <section class="table-wrap"><table><thead><tr><th>RANK / PROTOCOL</th><th>TYPE & NETWORKS</th><th>TVL</th><th>7D</th><th>IMPLIED VALUE <span title="Directional FDV estimate, not a market price">ⓘ</span></th><th></th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>No protocols match these filters.</div></section>
+      <section class="method"><div class="section-kicker">HOW TO READ THE RADAR</div><div class="method-grid"><article><span>01 / VALUE MODEL</span><h2>Usage, translated.</h2><p>Estimated implied value starts with TVL times a category FDV-to-TVL multiple, then adjusts for capped weekly momentum, protocol age, chain breadth, and a scale taper. It is a comparative model output, not a token price or promise.</p></article><article><span>02 / FARM NOTES</span><h2>Do the useful thing.</h2><p>Each protocol includes a practical activity sequence: core product use, repeat engagement, and low-cost recordkeeping. Fees, eligibility, and token plans can change; verify details with the project before acting.</p></article><article><span>03 / SNAPSHOT</span><h2>A point in time.</h2><p>The board uses a static DeFiLlama snapshot. “Pre-token” means both market cap and symbol are absent in that snapshot. It does not establish that a project will launch or reward users.</p></article></div></section>
+      <footer><span>BUILT FOR DUE DILIGENCE, NOT HYPE.</span><span>MODEL OUTPUT · SNAPSHOT DATA · DYOR</span></footer>
+    </main>
+  </div>
+  <dialog id="detail"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="detail-content"></div></dialog>
+  <script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
